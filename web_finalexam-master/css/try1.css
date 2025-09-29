@@ -1,0 +1,24 @@
+/* CSS 样式：控制默认隐藏、悬停显示 */
+.menu {
+    list-style: none;
+    padding: 0;
+    display: flex; /* 横向布局，可根据需求调整 */
+  }
+  .menu li {
+    position: relative; /* 为子菜单绝对定位做准备 */
+    margin-right: 20px;
+  }
+  /* 子菜单默认隐藏 */
+  .submenu {
+    position: absolute; 
+    top: 100%; /* 相对于父菜单项底部对齐 */
+    left: 0;
+    /* display: none;  */
+    background: #000000;
+    border: 1px solid #ddd;
+    padding: 10px;
+  }
+  /* 父菜单项 hover 时，显示子菜单 */
+  .has-submenu:hover .submenu {
+    display: block; 
+  }

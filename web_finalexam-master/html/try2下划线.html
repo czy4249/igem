@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文字悬停动画效果</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .hover-underline {
+                position: relative;
+            }
+            .hover-underline::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -4px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: currentColor;
+                transition: width 0.3s ease;
+            }
+            .hover-underline:hover::after {
+                width: 100%;
+            }
+            .hover-underline-reverse::after {
+                width: 100%;
+            }
+            .hover-underline-reverse:hover::after {
+                width: 0;
+            }
+            .hover-underline-left::after {
+                left: 0;
+                transform: translateX(0);
+            }
+            .hover-underline-right::after {
+                left: auto;
+                right: 0;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-inter text-dark">
+    <header class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-primary hover:text-primary/80 transition-colors duration-300 hover-underline">
+                <i class="fa fa-paint-brush mr-2"></i>动画设计
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">首页</a>
+                <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">作品</a>
+                <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">服务</a>
+                <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">关于</a>
+                <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">联系</a>
+            </nav>
+            <button class="md:hidden text-dark hover:text-primary transition-colors">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <section class="mb-16 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-shadow">
+                文字<span class="text-primary hover-underline">悬停动画</span>效果展示
+            </h1>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg mb-8">
+                探索各种精美的文字悬停效果，为你的网站增添互动性和视觉吸引力。
+                下面展示了几种不同的下划线动画效果，从简单的到复杂的都有。
+            </p>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 text-center">基础效果</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">从中间向两边延伸</h3>
+                    <p class="text-gray-600 mb-6">这是最基本的效果，当鼠标悬停在文字上时，下划线从中间向两边延伸。</p>
+                    <div class="flex justify-center">
+                        <a href="#" class="text-primary text-lg font-medium hover-underline">悬停在这里试试</a>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">从两边向中间收缩</h3>
+                    <p class="text-gray-600 mb-6">与基本效果相反，当鼠标悬停时，下划线从两边向中间收缩。</p>
+                    <div class="flex justify-center">
+                        <a href="#" class="text-secondary text-lg font-medium hover-underline hover-underline-reverse">悬停在这里试试</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 text-center">方向变化</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">从左向右延伸</h3>
+                    <p class="text-gray-600 mb-6">下划线从文字的左侧开始，向右侧延伸。</p>
+                    <div class="flex justify-center">
+                        <a href="#" class="text-primary text-lg font-medium hover-underline hover-underline-left">悬停在这里试试</a>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">从右向左延伸</h3>
+                    <p class="text-gray-600 mb-6">下划线从文字的右侧开始，向左侧延伸。</p>
+                    <div class="flex justify-center">
+                        <a href="#" class="text-secondary text-lg font-medium hover-underline hover-underline-right">悬停在这里试试</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 text-center">创意应用</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">多级菜单</h3>
+                    <p class="text-gray-600 mb-6">在导航菜单中应用悬停效果，增强用户体验。</p>
+                    <div class="flex flex-col space-y-3 w-max mx-auto">
+                        <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">
+                            <i class="fa fa-home mr-2"></i>首页
+                        </a>
+                        <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">
+                            <i class="fa fa-th-large mr-2"></i>产品
+                        </a>
+                        <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">
+                            <i class="fa fa-users mr-2"></i>关于我们
+                        </a>
+                        <a href="#" class="text-dark hover:text-primary transition-colors duration-300 hover-underline">
+                            <i class="fa fa-envelope mr-2"></i>联系
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold mb-4">按钮效果</h3>
+                    <p class="text-gray-600 mb-6">在按钮上应用悬停效果，使按钮更加生动。</p>
+                    <div class="flex flex-col space-y-4 w-max mx-auto">
+                        <button class="px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-all duration-300 hover-underline relative overflow-hidden group">
+                            <span class="relative z-10">点击按钮</span>
+                            <span class="absolute inset-0 bg-white/10 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+                        </button>
+                        <button class="px-6 py-3 bg-transparent border-2 border-secondary text-secondary rounded-md hover:bg-secondary hover:text-white transition-all duration-300 hover-underline relative overflow-hidden group">
+                            <span class="relative z-10">悬停按钮</span>
+                            <span class="absolute inset-0 bg-secondary transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 text-center">自定义效果</h2>
+            <div class="bg-white p-8 rounded-lg shadow-md max-w-3xl mx-auto">
+                <p class="text-gray-600 mb-8 text-center">你可以根据需要自定义下划线的颜色、粗细和动画持续时间。</p>
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">文字颜色</label>
+                        <div class="flex space-x-2">
+                            <button class="w-8 h-8 rounded-full bg-primary border-2 border-white shadow-md color-btn active" data-color="primary"></button>
+                            <button class="w-8 h-8 rounded-full bg-secondary border-2 border-white shadow-md color-btn" data-color="secondary"></button>
+                            <button class="w-8 h-8 rounded-full bg-red-500 border-2 border-white shadow-md color-btn" data-color="red-500"></button>
+                            <button class="w-8 h-8 rounded-full bg-purple-500 border-2 border-white shadow-md color-btn" data-color="purple-500"></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">下划线粗细</label>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 line-width-btn active" data-width="1">1px</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 line-width-btn" data-width="2">2px</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 line-width-btn" data-width="3">3px</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 line-width-btn" data-width="4">4px</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">动画速度</label>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 speed-btn active" data-speed="200">快</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 speed-btn" data-speed="300">中</button>
+                            <button class="px-3 py-1 rounded border border-gray-300 hover:border-primary hover:text-primary transition-colors duration-300 speed-btn" data-speed="500">慢</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="#" id="custom-hover" class="text-primary text-xl font-medium hover-underline">自定义悬停效果</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center">
+            <h2 class="text-2xl font-bold mb-6">如何实现</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                这些文字悬停效果主要通过CSS的伪元素和过渡动画实现。
+                下面是核心代码示例：
+            </p>
+            <div class="bg-gray-800 text-white p-6 rounded-lg overflow-x-auto text-left max-w-3xl mx-auto mb-12">
+<pre><code>.hover-underline {
+    position: relative;
+}
+.hover-underline::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+.hover-underline:hover::after {
+    width: 100%;
+}</code></pre>
+            </div>
+            <a href="#" class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-all duration-300 hover-underline">
+                <i class="fa fa-download mr-2"></i>下载完整代码
+            </a>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">动画设计</h3>
+                    <p class="text-gray-400">
+                        为你的网站添加精美的文字动画效果，提升用户体验和视觉吸引力。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 hover-underline">首页</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 hover-underline">作品</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 hover-underline">服务</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 hover-underline">关于</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 hover-underline">联系</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker w-6 text-gray-400"></i>
+                            <span class="text-gray-400">北京市朝阳区创意园A座</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone w-6 text-gray-400"></i>
+                            <span class="text-gray-400">+86 10 8888 8888</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope w-6 text-gray-400"></i>
+                            <span class="text-gray-400">contact@animation.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">关注我们</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors duration-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 动画设计. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('py-2', 'shadow-md');
+                header.classList.remove('py-4', 'shadow-sm');
+            } else {
+                header.classList.add('py-4', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow-md');
+            }
+        });
+
+        // 自定义悬停效果
+        const colorBtns = document.querySelectorAll('.color-btn');
+        const lineWidthBtns = document.querySelectorAll('.line-width-btn');
+        const speedBtns = document.querySelectorAll('.speed-btn');
+        const customHover = document.getElementById('custom-hover');
+
+        let currentColor = 'primary';
+        let currentWidth = '2';
+        let currentSpeed = '300';
+
+        // 更新自定义悬停元素的样式
+        function updateCustomHover() {
+            customHover.className = `text-${currentColor} text-xl font-medium hover-underline`;
+            customHover.style.setProperty('--underline-width', `${currentWidth}px`);
+            customHover.style.setProperty('--animation-speed', `${currentSpeed}ms`);
+        }
+
+        // 颜色选择
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                colorBtns.forEach(b => b.classList.remove('active', 'ring-2', 'ring-offset-2', 'ring-primary'));
+                btn.classList.add('active', 'ring-2', 'ring-offset-2', 'ring-primary');
+                currentColor = btn.dataset.color;
+                updateCustomHover();
+            });
+        });
+
+        // 线宽选择
+        lineWidthBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                lineWidthBtns.forEach(b => b.classList.remove('active', 'border-primary', 'bg-primary/10'));
+                btn.classList.add('active', 'border-primary', 'bg-primary/10');
+                currentWidth = btn.dataset.width;
+                updateCustomHover();
+            });
+        });
+
+        // 速度选择
+        speedBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                speedBtns.forEach(b => b.classList.remove('active', 'border-primary', 'bg-primary/10'));
+                btn.classList.add('active', 'border-primary', 'bg-primary/10');
+                currentSpeed = btn.dataset.speed;
+                updateCustomHover();
+            });
+        });
+
+        // 添加自定义CSS变量
+        const style = document.createElement('style');
+        style.textContent = `
+            .hover-underline::after {
+                height: var(--underline-width, 2px);
+                transition: width var(--animation-speed, 300ms) ease;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 初始化自定义悬停效果
+        updateCustomHover();
+    </script>
+</body>
+</html>
+    

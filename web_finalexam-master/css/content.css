@@ -1,0 +1,98 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+  }
+  
+  /* 左侧导航栏：渐变背景+阴影+圆角 */
+  /* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #90bce8, #32e5f5);
+    color: #e6f7ff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+} */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    /* 渐变背景：从浅蓝到深蓝 */
+    background: linear-gradient(to bottom, #42a5f5, #1976d2);
+    padding: 30px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1); /* 右侧阴影增强层次感 */
+    z-index: 1000;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+  }
+  
+  /* 导航项：圆角+内边距+过渡动画 */
+  .sidebar li {
+    margin: 8px 0; /* 上下间距 */
+  }
+  
+  .sidebar a {
+    display: block;
+    padding: 12px 50px; /* 增大点击区域 */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px; /* 圆角 */
+    font-size: 15px;
+    letter-spacing: 0.5px; /* 字间距优化 */
+    transition: all 0.3s ease; /* 所有变化平滑过渡 */
+    position: relative;
+  }
+  
+  /* 导航项hover：半透明白色背景+右移+阴影 */
+  .sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* 半透明悬浮背景 */
+    transform: translateX(5px); /* 右移增强交互感 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12); /* 悬浮阴影 */
+  }
+  
+  /* 激活态：深色背景+左侧边框+加粗 */
+  .sidebar a.active {
+    background-color: #0d47a1; /* 更深的蓝色 */
+    font-weight: 600;
+    border-left: 4px solid #fff; /* 左侧白色边框强调 */
+  }
+  
+  /* 右侧内容区：左外边距=导航栏宽度，避免被遮挡 */
+  .content {
+    margin-left: 220px;
+    padding: 20px;
+  }
+  
+  /* 每个内容区块：足够高度+底部边框，方便滚动识别 */
+  section {
+    min-height: 500px;  /* 每个区块至少500px高，保证滚动范围 */
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  section h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  section p {
+    margin-bottom: 15px;
+    color: #666;
+  }
